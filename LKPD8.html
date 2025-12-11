@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h3>Form Pendaftaran Sederhana</h3>
+<input type="text" id="nama" placeholder="Nama lengkap"><br><br>
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Kata sandi"><br><br>
+<button onclick="validasi()">Daftar</button>
+<p id="feedback" style="color: red;"></p>
+
+<script>
+  function validasi() {
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+    let feedbackElem = document.getElementById("feedback");
+   
+    feedbackElem.innerHTML = "";
+    feedbackElem.style.color = "red";
+
+    if (nama === "" || email === "" || pass === "") {
+      feedbackElem.innerHTML = "Semua kolom wajib diisi!";
+    } else if (pass.length < 8) { // Latihan 1: Validasi panjang password
+      feedbackElem.innerHTML = "Password harus minimal 8 karakter!";
+    } else if (!email.includes("@")) {
+      feedbackElem.innerHTML = "Email tidak valid (harus mengandung @)!";
+    } else {
+      feedbackElem.style.color = "green";
+      feedbackElem.innerHTML = "Pendaftaran berhasil!";
+    }
+  }
+  //1. Mengapa validasi penting sebelum data dikirim ke server?
+//Validasi penting sebelum data dikirim ke server karena alasan keamanan dan integritas data. 
+  //Validasi sisi klien (di browser) memberikan umpan balik instan kepada pengguna dan mengurangi beban server dengan menyaring data yang jelas-jelas tidak valid sejak awal.
+//Ini mencegah pengiriman permintaan yang tidak perlu dan meningkatkan pengalaman pengguna.
+  
+  // 2. Apa risiko jika tidak melakukan validasi?
+  // Data Tidak Valid: Server dapat menerima data kosong, salah format, atau tidak lengkap, yang menyebabkan error pada database atau logika aplikasi.
+// Kerentanan Keamanan: Kurangnya validasi yang kuat dapat membuka celah keamanan seperti Cross-Site Scripting (XSS) atau SQL Injection, di mana penyerang memasukkan kode berbahaya melalui input formulir.
+// Beban Server: Pengiriman data yang tidak tervalidasi secara berulang dapat membebani server dan memperlambat aplikasi bagi pengguna lain.
+</script>
+</body>
+</html>

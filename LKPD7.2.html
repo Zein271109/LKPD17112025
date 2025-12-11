@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<label for="inputLive">Ketik sesuatu:</label><br>
+<input type="text" id="inputLive" oninput="tampilkanLive()">
+<p>Hasil live: <span id="hasil"></span></p>
+
+<script>
+  function tampilkanLive() {
+    const nilaiInput = document.getElementById("inputLive").value;
+    document.getElementById("hasil").innerHTML = nilaiInput;
+  }
+  // 2. Mengapa event penting untuk interaktivitas?
+// Event penting karena memungkinkan halaman web untuk merespons tindakan pengguna secara dinamis tanpa harus memuat ulang seluruh halaman.
+//  Interaktivitas seperti mengeklik tombol, memasukkan data, atau menggerakkan mouse memungkinkan pengembang untuk membuat pengalaman pengguna yang lebih kaya, responsif, dan mirip aplikasi (seperti contoh counter yang diberikan di LKPD). 
+  //Tanpa event, halaman web akan statis.
+</script>
+
+</body>
+</html>

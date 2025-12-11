@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<p id="paragrafSembunyi">Paragraf ini akan disembunyikan.</p>
+<button onclick="sembunyikan()">Sembunyikan</button>
+
+<script>
+  function sembunyikan() {
+    const p = document.getElementById("paragrafSembunyi");
+    p.style.display = "none";
+  }
+  // 1. Apa perbedaan onclick dan onmouseover?
+  // onclick: Event ini dipicu (triggered) ketika pengguna mengeklik elemen dengan tombol mouse (biasanya tombol kiri).
+//onmouseover: Event ini dipicu ketika kursor mouse bergerak ke atas elemen atau salah satu elemen anaknya. Event ini sering digunakan untuk efek hover atau menampilkan informasi tambahan saat kursor diarahkan ke suatu elemen.
+</script>
+
+</body>
+</html>

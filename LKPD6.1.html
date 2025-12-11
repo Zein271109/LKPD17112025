@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>LKPD6.1</title>
+</head>
+<body>
+
+<p id="teksWarna">Teks ini akan berubah warnanya.</p>
+<button onclick="ubahWarna()">Ubah Warna Teks</button>
+
+<script>
+    function ubahWarna() {
+        let paragraf = document.getElementById("teksWarna");
+        paragraf.style.color = "cyan";
+    }
+    //1. Apa fungsi document.getElementById()?
+    //Fungsi document.getElementById() digunakan untuk mengakses atau memilih satu elemen HTML spesifik dalam dokumen berdasarkan atribut id uniknya. 
+//Metode ini mengembalikan objek elemen yang sesuai dengan ID yang diberikan.
+//Setelah elemen dipilih, Anda dapat memanipulasi propertinya, seperti mengubah teks (.innerHTML), gaya (.style), atau atribut lainnya menggunakan JavaScript. 
+</script>
+
+</body>
+</html>

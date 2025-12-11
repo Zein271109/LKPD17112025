@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="divKosong"></div> <!-- Div kosong sebagai target -->
+<button onclick="tambahElemen()">Tambah Elemen Baru</button>
+
+<script>
+  function tambahElemen() {
+    const elemenBaru = document.createElement("h3");
+    elemenBaru.textContent = "Elemen baru berhasil ditambahkan!";
+    const divTarget = document.getElementById("divKosong");
+    divTarget.appendChild(elemenBaru);
+  }
+  //2. Bagaimana cara menambah elemen baru ke halaman?
+//Untuk menambah elemen baru ke halaman, langkah-langkah utamanya adalah:
+//Buat elemen baru menggunakan document.createElement().
+//Tambahkan konten (opsional) ke elemen baru tersebut, misalnya dengan mengatur properti textContent atau innerHTML.
+//Temukan elemen induk yang sudah ada di halaman menggunakan metode seperti document.getElementById().
+//Lampirkan (append) elemen baru ke elemen induk menggunakan metode appendChild() atau append().
+</script>
+</body>
+</html>

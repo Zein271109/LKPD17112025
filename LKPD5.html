@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>LKPD5</title>
+</head>
+<body>
+<script>
+let namaTeman = ["Zein", "Kusuma", "Violet", "Azura", "Camellia"];
+
+for (let i = 0; i < namaTeman.length; i++) {
+  alert(namaTeman[i]);
+}
+  
+  let nilaiSiswa = [80, 85, 90, 75, 95];
+let totalNilai = 0;
+
+for (let i = 0; i < nilaiSiswa.length; i++) {
+  totalNilai += nilaiSiswa[i];
+}
+
+let rataRata = totalNilai / nilaiSiswa.length;
+
+console.log("Total nilai: " + totalNilai);
+console.log("Rata-rata nilai: " + rataRata);
+
+  // 1. Apa keuntungan menggunakan array dibanding variabel terpisah?//
+  
+  //Keuntungan utama menggunakan array adalah kemampuannya untuk menyimpan banyak data dalam satu variabel dengan tipe data yang sama, membuat kode lebih ringkas dan mudah dikelola. 
+//Organisasi Data: Data yang berhubungan dapat dikelompokkan bersama di bawah satu nama variabel.
+//Efisiensi Kode: Anda dapat menggunakan perulangan (seperti for loop) untuk memproses semua elemen dalam array secara efisien, daripada menulis kode berulang untuk setiap variabel individual.
+//Skalabilitas: Lebih mudah menambah atau mengurangi jumlah data tanpa harus mengubah struktur kode secara signifikan. 
+  
+  // 2. Bagaimana cara menambahkan elemen baru ke array?//
+  
+  // Di akhir array: Gunakan metode push()
+ // Di awal array: Gunakan metode unshift()
+  // Pada posisi tertentu: Gunakan metode splice()
+  
+</script>
+</html>
+  
+  

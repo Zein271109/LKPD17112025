@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Project To-Do List</title>
+</head>
+<body>
+    <h2>To-Do List</h2>
+    <input type="text" id="inputTugas" placeholder="Tambahkan tugas baru...">
+    <!-- Event handler onclick memanggil fungsi tambahTugas() -->
+    <button onclick="tambahTugas()">Tambah</button>
+    <!-- Daftar tugas akan ditampilkan di elemen ul ini -->
+    <ul id="daftarTugas"></ul>
+
+    <script>
+    // Menggunakan array untuk menyimpan daftar tugas (fitur tambahan: simpan data sementara)
+let tugasArray = [];
+
+function tambahTugas() {
+    const input = document.getElementById("inputTugas");
+    const teksTugas = input.value.trim(); // Gunakan validasi sederhana trim()
+
+    // Percabangan dan validasi: pastikan input tidak kosong
+    if (teksTugas === "") {
+        alert("Mohon masukkan tugas terlebih dahulu!");
+        return;
+    }
+
+    // Tambahkan tugas baru ke array
+    tugasArray.push(teksTugas);
+    
+    // Panggil fungsi untuk memperbarui tampilan DOM
+    tampilkanTugas();
+    
+    // Reset input
+    input.value = "";
+}
+
+// Fungsi untuk me-render ulang daftar tugas ke DOM (perulangan dan DOM)
+function tampilkanTugas() {
+    const daftar = document.getElementById("daftarTugas");
+    daftar.innerHTML = ""; // Kosongkan daftar lama
+
+    // Perulangan: Iterasi melalui array tugas
+    for (let i = 0; i < tugasArray.length; i++) {
+        const tugas = tugasArray[i];
+        const li = document.createElement("li");
+        li.textContent = tugas + " ";
+
+        // Tambahkan tombol hapus (fitur tambahan: reset/hapus item)
+        const tombolHapus = document.createElement("button");
+        tombolHapus.textContent = "Hapus";
+        // Gunakan event handler dan fungsi anonim/callback untuk menghapus item spesifik
+        tombolHapus.onclick = function() {
+            hapusTugas(i);
+        };
+        
+        li.appendChild(tombolHapus);
+        daftar.appendChild(li); // DOM: Menambahkan elemen baru ke UL
+    }
+}
+
+// Fungsi untuk menghapus tugas dari array
+function hapusTugas(index) {
+    tugasArray.splice(index, 1); // Array: Menghapus elemen pada indeks tertentu
+    tampilkanTugas(); // Perbarui tampilan
+}
+
+    // 1. Apa tantangan terbesar membuat project ini?
+// Tantangan terbesar seringkali adalah memastikan semua komponen JavaScript berinteraksi dengan benar dengan DOM (Document Object Model) dan elemen HTML.
+// Mengatur logika agar data (seperti array tugasArray) tetap sinkron dengan apa yang terlihat di layar (<ul>, <input>, <button>) secara real-time membutuhkan pemahaman yang kuat tentang event handling dan manipulasi elemen. 
+    
+    // 2. Fitur apa yang ingin kalian tambahkan jika ada waktu lebih?
+    //Penyimpanan Lokal: Menggunakan localStorage di browser agar daftar tugas tidak hilang saat halaman di-refresh.
+// Prioritas Tugas: Menambahkan opsi untuk menandai tugas sebagai prioritas tinggi (misalnya dengan warna merah).
+// Tandai Selesai: Menambahkan checkbox untuk menandai tugas yang sudah selesai dan menerapkan efek coret (strikethrough) pada teksnya.
+// Validasi Lanjut: Validasi input yang lebih kompleks, seperti membatasi jumlah karakter atau mencegah duplikasi tugas.
+
+    </script>
+</body>
+</html>
